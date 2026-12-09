@@ -13,7 +13,7 @@ import { Resend } from 'resend';
  *   the apex domain's sending reputation tied to Microsoft 365 alone.
  *   The subdomain must be verified in Resend (see README).
  */
-export const MAIL_TO = 'admin@roadlinxtransport.com.au';
+export const MAIL_TO = 'operations@roadlinxtransport.com.au';
 export const MAIL_FROM = '"Road Linx Transport" <noreply@mail.roadlinxtransport.com.au>';
 
 /** Header values must not carry CR/LF — a submitted address ends up in Reply-To. */
