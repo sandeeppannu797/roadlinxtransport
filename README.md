@@ -58,7 +58,7 @@ that diff: it is the SEO change.
 `/quote` and `/contact` post to server actions (`app/*/actions.ts`) that send
 mail through [Resend](https://resend.com) via `lib/mailer.ts`, with a plain-text
 body and a branded HTML version (`lib/emailTemplates.ts`, every submitted value
-escaped). Both send to `admin@roadlinxtransport.com.au` from
+escaped). Both send to `operations@roadlinxtransport.com.au` from
 `noreply@mail.roadlinxtransport.com.au`, with the submitter as Reply-To. A
 hidden honeypot field quietly drops spam-bot submissions.
 
