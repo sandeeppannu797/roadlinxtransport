@@ -59,9 +59,9 @@ org-schema change is one hunk.
   `dynamicParams = false`, so an unknown slug 404s.
 - `content/pages.ts` — home, about, fleet, industries, privacy-compliance and
   the three hub indexes, whose `<main>` HTML `components/StaticPage.tsx`
-  renders whole. It also holds the head values for `/quote`, `/contact` and
-  `/fleet/truck-finder`; their bodies are JSX in `app/`, and their
-  `mainHtml` is empty.
+  renders whole. It also holds the head values for `/quote`, `/contact`,
+  `/fleet/truck-finder` and `/customer-login`; their bodies are JSX in
+  `app/`, and their `mainHtml` is empty.
 - Prose and FAQ answers are raw HTML rendered with `dangerouslySetInnerHTML`.
 - Landing-page FAQPage JSON-LD is generated from `faq.items` by
   LandingTemplate. Don't add FAQPage blocks to a landing page's `head.jsonLd`.
@@ -141,8 +141,17 @@ checks in `verify-seo.mjs`.
   has not confirmed. "Get a quote for this" links to
   `/quote?service=…&load=…`, and `QuoteForm` fills those fields from the
   query on the client; `service` must match one of its options.
+- `/customer-login` embeds TransVirtual's login widget
+  (`components/TransVirtualLogin.tsx`, account `1-493385`). It is
+  `noindex, nofollow` and not in the sitemap, but linked site-wide from the
+  top bar, drawer and footer. The script is appended on every mount, not
+  through `next/script`, so the widget renders again after client-side
+  navigation; the unmount removes its stylesheet, which has global rules.
+  The widget's inputs have no labels, so the component adds `aria-label`
+  and `autocomplete` whenever it renders. Its styles (`.tv-login …` in
+  `roadlinx.css`) out-rank TransVirtual's stylesheet, which loads later.
 - `/sitemap.xml` and `/robots.txt` are generated from the content collections
-  and filter out `noindex` pages (49 of 50 URLs).
+  and filter out `noindex` pages (50 of 52 URLs).
 - Security headers are set in `next.config.ts` `headers()`. There is no CSP:
   GA, Google Maps and Next's inline scripts would need a nonce setup.
 

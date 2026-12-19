@@ -1,4 +1,4 @@
-// Home, about, fleet, industries, privacy & compliance, quote, contact and the three hub pages. Edit here directly: this file is the source of truth (it was
+// Home, about, fleet, industries, privacy & compliance, quote, contact, customer login and the three hub pages. Edit here directly: this file is the source of truth (it was
 // first extracted from the legacy PHP site). Prose and FAQ answers are HTML.
 // Run `pnpm verify` after a change; SEO changes are recorded in scripts/seo-baseline.json.
 
@@ -8,7 +8,7 @@ export interface StaticPage {
   key: string;
   dataPage: string | null;
   head: PageHead;
-  /** The page's <main> HTML. Empty for quote, contact and truck-finder, whose bodies are JSX in app/. */
+  /** The page's <main> HTML. Empty for quote, contact, truck-finder and customer-login, whose bodies are JSX in app/. */
   mainHtml: string;
 }
 
@@ -188,6 +188,26 @@ export const staticPages: Record<string, StaticPage> = {
       "jsonLd": [
         "\r\n  {\"@context\":\"https://schema.org\",\"@type\":\"ContactPage\",\"mainEntity\":{\"@type\":\"MovingCompany\",\"name\":\"Road Linx Transport\",\"telephone\":\"+61731797072\",\"email\":\"admin@roadlinxtransport.com.au\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Brisbane\",\"addressRegion\":\"QLD\",\"addressCountry\":\"AU\"},\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ABN\",\"value\":\"25 387 822 327\"}}}\r\n  "
       ]
+    },
+    "mainHtml": ""
+  },
+  "customer-login": {
+    "key": "customer-login",
+    "dataPage": null,
+    "head": {
+      "title": "Customer Login | Road Linx Transport",
+      "description": "Account customers of Road Linx Transport can log in to book consignments, track freight, and view PODs and invoices.",
+      "keywords": null,
+      "canonical": "https://roadlinxtransport.com.au/customer-login",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Customer Login | Road Linx Transport",
+      "ogDescription": "Account customers can log in to book consignments, track freight, and view PODs and invoices.",
+      "ogUrl": "https://roadlinxtransport.com.au/customer-login",
+      "ogImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
+      "twitterTitle": null,
+      "twitterDescription": null,
+      "twitterImage": null,
+      "jsonLd": []
     },
     "mainHtml": ""
   },

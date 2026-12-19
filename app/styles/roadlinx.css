@@ -517,6 +517,49 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 @keyframes form-success-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fs-check-draw { to { stroke-dashoffset: 0; } }
 
+/* TransVirtual login widget (components/TransVirtualLogin.tsx). Its own
+   stylesheet loads after this one, with rules like
+   `#transvirtual-loginwidget input[type=text]`, so every rule here starts
+   with .tv-login and adds an attribute or class to out-rank it. */
+.tv-login-card h2 { font-size: var(--fs-h4); font-family: var(--font-sans); font-weight: var(--fw-bold); color: var(--ink-900); margin-bottom: var(--space-5); }
+.tv-login { max-width: 420px; }
+.tv-login-status { color: var(--text-muted); font-size: var(--fs-small); margin: 0; }
+.tv-login:has(#transvirtual-loginwidget input) .tv-login-status { display: none; }
+.tv-login #transvirtual-loginwidget[id] { width: auto; padding: 0; }
+.tv-login #transvirtual-loginwidget[id] > div { padding: 0; margin-bottom: 0.875rem; }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-error:empty { display: none; }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-error { color: var(--color-danger); font-size: var(--fs-small); font-weight: var(--fw-semibold); }
+.tv-login #transvirtual-loginwidget[id] input[type="text"],
+.tv-login #transvirtual-loginwidget[id] input[type="password"] {
+  display: block; width: 100%; min-height: 44px;
+  font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; color: var(--ink-900); background: #fff;
+  border: 1px solid var(--border-input); border-radius: var(--radius-sm); padding: 0.6em 0.8em;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.tv-login #transvirtual-loginwidget[id] input::placeholder { color: var(--ink-400); opacity: 1; }
+.tv-login #transvirtual-loginwidget[id] input[type="text"]:hover,
+.tv-login #transvirtual-loginwidget[id] input[type="password"]:hover { border-color: var(--ink-300); }
+.tv-login #transvirtual-loginwidget[id] input[type="text"]:focus,
+.tv-login #transvirtual-loginwidget[id] input[type="password"]:focus { outline: none; border-color: var(--orange-400); box-shadow: var(--focus-ring); }
+/* Login button: the site's .btn-accent, full width. */
+.tv-login #transvirtual-loginwidget[id] .transvirtual-loginbtn {
+  float: none; display: block; width: 100%; min-height: 44px; margin-top: var(--space-2);
+  font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: var(--fs-body); line-height: 1;
+  padding: 0.85em 1.4em; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--color-accent); color: var(--navy-700); box-shadow: var(--shadow-orange);
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.tv-login #transvirtual-loginwidget[id] .transvirtual-loginbtn:hover { background: var(--orange-400); color: var(--navy-800); }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-loginbtn:active { transform: scale(0.98); }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-loginbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.tv-login #transvirtual-loginwidget[id] a { color: var(--text-link); font-weight: var(--fw-semibold); }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-forgotpwdtxt { font-size: var(--fs-small); }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-forgotpwdtxt a { display: inline-block; padding-block: 0.6em; }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-plink { float: none; clear: none; margin: var(--space-4) 0 0; padding: 0 !important; font-size: var(--fs-caption); color: var(--text-muted); }
+.tv-login #transvirtual-loginwidget[id] .transvirtual-plink a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* While it logs in, the widget hides its inputs and shows TransVirtual's spinner. */
+.tv-login #transvirtual-loginwidget.transvirtual-loading { min-height: 160px; border-radius: var(--radius-sm); }
+
 @media (prefers-reduced-motion: reduce) {
   .form-success, .form-success .fs-ic path { animation: none; stroke-dashoffset: 0; }
   .btn-spinner { animation-duration: 1.6s; }
