@@ -20,6 +20,9 @@ export const MAPS_URL =
 export const GOOGLE_PROFILE_URL = "https://share.google/BIU7Ijpf4YM2NHz5e";
 export const FACEBOOK_URL = "https://www.facebook.com/roadlinxtransport.com.au";
 
+/** TransVirtual account ID for the login widget (the div's rel). Public, not a secret. */
+export const TRANSVIRTUAL_WIDGET_ID = "1-493385";
+
 export const ORG_JSONLD = `
 {
   "@context": "https://schema.org",

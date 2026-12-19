@@ -142,9 +142,10 @@ checks in `verify-seo.mjs`.
   `/quote?service=…&load=…`, and `QuoteForm` fills those fields from the
   query on the client; `service` must match one of its options.
 - `/customer-login` embeds TransVirtual's login widget
-  (`components/TransVirtualLogin.tsx`, account `1-493385`). It is
-  `noindex, nofollow` and not in the sitemap, but linked site-wide from the
-  top bar, drawer and footer. The script is appended on every mount, not
+  (`components/TransVirtualLogin.tsx`; the account ID is
+  `TRANSVIRTUAL_WIDGET_ID` in `lib/site.ts`). It is `noindex, nofollow` and
+  not in the sitemap, but linked site-wide from the top bar, drawer and
+  footer. The script is appended on every mount, not
   through `next/script`, so the widget renders again after client-side
   navigation; the unmount removes its stylesheet, which has global rules.
   The widget's inputs have no labels, so the component adds `aria-label`

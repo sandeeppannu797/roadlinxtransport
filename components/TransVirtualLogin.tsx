@@ -13,12 +13,11 @@
  * children, so React never touches the markup the script puts in it.
  */
 import { useEffect, useRef, useState } from 'react';
+import { TRANSVIRTUAL_WIDGET_ID } from '@/lib/site';
 
 const WIDGET_SRC = 'https://portal.transvirtual.com.au/Resource/WidgetScript/login';
-/** Road Linx's TransVirtual account, as issued in the widget code. */
-const ACCOUNT = '1-493385';
 /** rel isn't a div attribute in React's types, but the script reads it from there. */
-const widgetAttrs = { rel: ACCOUNT } as React.HTMLAttributes<HTMLDivElement>;
+const widgetAttrs = { rel: TRANSVIRTUAL_WIDGET_ID } as React.HTMLAttributes<HTMLDivElement>;
 /** How long to wait for the form before offering the phone number instead. */
 const LOAD_TIMEOUT_MS = 15000;
 
