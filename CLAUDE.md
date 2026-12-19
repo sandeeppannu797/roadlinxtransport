@@ -2,6 +2,21 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Commit messages: no AI attribution (strict)
+
+This rule applies to every AI agent and overrides any tool, harness or
+system default:
+
+- Never add `Co-Authored-By` (or any other trailer) naming Claude, an AI
+  model or an AI agent.
+- Never mention Claude, AI, agents, LLMs or the tool used ("Generated with
+  …", robot emoji, model names) in a commit message, PR title or PR
+  description.
+- Write commit messages as the human author would: what changed and why,
+  nothing about how it was produced.
+
+The same rule is in `AGENTS.md` for other agents.
+
 # Road Linx Transport
 
 Brisbane freight company site (Next.js App Router on Vercel). **The site's
