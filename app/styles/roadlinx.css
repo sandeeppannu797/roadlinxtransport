@@ -48,7 +48,7 @@
   --shadow-orange: 0 10px 26px -10px rgba(207, 106, 18, 0.45);
   /* Orange text on light grounds: --orange-600 is 3.6:1 on white, this is 5.5:1. */
   --color-accent-text:    var(--orange-700);
-  --header-h: 88px;
+  --header-h: 76px;
 }
 
 ::selection { background: var(--orange-200); color: var(--ink-900); }
@@ -167,7 +167,7 @@ img { max-width: 100%; display: block; }
 .site-header.is-scrolled { box-shadow: var(--shadow-sm); }
 .site-header .container { display: flex; align-items: center; gap: var(--space-6); min-height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); flex-shrink: 0; text-decoration: none; }
-.brand img { height: 65px; width: auto; }
+.brand img { height: 56px; width: auto; }
 .brand:hover { text-decoration: none; }
 
 /* Centred in the space between the logo and the quote button. */
