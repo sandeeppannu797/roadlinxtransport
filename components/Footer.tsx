@@ -1,7 +1,7 @@
 /* Global footer. */
 import Image from 'next/image';
 import Link from 'next/link';
-import { ADDRESS, FACEBOOK_URL, GOOGLE_PROFILE_URL, MAPS_URL } from '@/lib/site';
+import { ADDRESS, FACEBOOK_URL, GOOGLE_PROFILE_URL, LINKEDIN_URL, MAPS_URL } from '@/lib/site';
 import { FooterYear } from './FooterYear';
 
 const footerServices = [
@@ -53,6 +53,7 @@ export function Footer() {
             <div className="footer-social">
               <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener">Google reviews</a>
               <a href={FACEBOOK_URL} target="_blank" rel="noopener">Facebook</a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
             </div>
           </div>
 

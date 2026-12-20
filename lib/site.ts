@@ -19,6 +19,7 @@ export const MAPS_URL =
 /** Google Business Profile, as shared from the profile itself. */
 export const GOOGLE_PROFILE_URL = "https://share.google/BIU7Ijpf4YM2NHz5e";
 export const FACEBOOK_URL = "https://www.facebook.com/roadlinxtransport.com.au";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/roadlinx-transport";
 
 /** TransVirtual account ID for the login widget (the div's rel). Public, not a secret. */
 export const TRANSVIRTUAL_WIDGET_ID = "1-493385";
@@ -39,7 +40,7 @@ export const ORG_JSONLD = `
   "hasMap": "${MAPS_URL}",
   "areaServed": ["Brisbane", "Gold Coast", "Sunshine Coast", "Toowoomba", "Darling Downs", "Wide Bay", "Northern NSW", "South East Queensland"],
   "openingHours": "Mo-Su 00:00-23:59",
-  "sameAs": ["${FACEBOOK_URL}"],
+  "sameAs": ["${FACEBOOK_URL}", "${LINKEDIN_URL}"],
   "identifier": [
     { "@type": "PropertyValue", "propertyID": "ABN", "value": "25 387 822 327" },
     { "@type": "PropertyValue", "propertyID": "ACN", "value": "666 887 903" }

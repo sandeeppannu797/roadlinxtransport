@@ -119,7 +119,7 @@ checks in `verify-seo.mjs`.
 - The home page's canonical ends in a slash, which Next's metadata layer would
   strip; `components/LiteralUrlTags.tsx` emits those two tags literally instead.
 - `ORG_JSONLD` in `lib/site.ts` is the site-wide `LocalBusiness` graph on every
-  page: Willawong address, ABN and ACN, Facebook `sameAs`. The ABN (25 387 822
+  page: Willawong address, ABN and ACN, Facebook and LinkedIn `sameAs`. The ABN (25 387 822
   327) doesn't embed the ACN (666 887 903); the owner confirmed both are right.
   Don't use `MovingCompany` (schema.org's removalist type) or invented types.
   The address and profile URLs live in `lib/site.ts` and feed the footer and
