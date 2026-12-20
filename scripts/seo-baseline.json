@@ -295,7 +295,7 @@
     },
     "/blog": {
       "title": "Freight & Transport Blog | Road Linx Transport Brisbane",
-      "description": "Plain-English guides to freight and transport in Brisbane — taxi trucks, FTL vs LTL, Chain of Responsibility, trailers, tail-lifts and choosing a carrier.",
+      "description": "Plain-English guides to freight and transport in Brisbane: taxi trucks, FTL vs LTL, Chain of Responsibility, trailers, tail-lifts and choosing a carrier.",
       "keywords": null,
       "robots": [
         "index, follow, max-image-preview:large"
@@ -1726,7 +1726,7 @@
         "https://roadlinxtransport.com.au/contact"
       ],
       "ogTitle": "Contact Road Linx Transport | Brisbane Freight",
-      "ogDescription": "Call, email or send a message — one team accountable for your freight across SE QLD and Northern NSW.",
+      "ogDescription": "Call, email or send a message. One team accountable for your freight across SE QLD and Northern NSW.",
       "ogUrl": "https://roadlinxtransport.com.au/contact",
       "ogImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "ogSiteName": "Road Linx Transport",
@@ -1734,7 +1734,7 @@
       "ogLocale": "en_AU",
       "twitterCard": "summary_large_image",
       "twitterTitle": "Contact Road Linx Transport | Brisbane Freight",
-      "twitterDescription": "Call, email or send a message — one team accountable for your freight across SE QLD and Northern NSW.",
+      "twitterDescription": "Call, email or send a message. One team accountable for your freight across SE QLD and Northern NSW.",
       "twitterImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "h1": [
         "Talk to the team"
@@ -2069,7 +2069,7 @@
     },
     "/locations": {
       "title": "Service Areas | SE QLD & Northern NSW | Road Linx Transport",
-      "description": "Where Road Linx delivers — Brisbane, the Port, Gold Coast, Sunshine Coast, Toowoomba, the Darling Downs, the Wide Bay and across the border into Northern NSW.",
+      "description": "Where Road Linx delivers: Brisbane, the Port, Gold Coast, Sunshine Coast, Toowoomba, the Darling Downs, the Wide Bay and across the border into Northern NSW.",
       "keywords": null,
       "robots": [
         "index, follow, max-image-preview:large"
@@ -4969,7 +4969,7 @@
         "https://roadlinxtransport.com.au/quote"
       ],
       "ogTitle": "Get a Freight Quote | Road Linx Transport Brisbane",
-      "ogDescription": "Tell us what you're moving and when — we'll match the right truck and give you a straight price.",
+      "ogDescription": "Tell us what you're moving and when, and we'll match the right truck and give you a straight price.",
       "ogUrl": "https://roadlinxtransport.com.au/quote",
       "ogImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "ogSiteName": "Road Linx Transport",
@@ -4977,7 +4977,7 @@
       "ogLocale": "en_AU",
       "twitterCard": "summary_large_image",
       "twitterTitle": "Get a Freight Quote | Road Linx Transport Brisbane",
-      "twitterDescription": "Tell us what you're moving and when — we'll match the right truck and give you a straight price.",
+      "twitterDescription": "Tell us what you're moving and when, and we'll match the right truck and give you a straight price.",
       "twitterImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "h1": [
         "Tell us what you're moving"
@@ -4987,7 +4987,7 @@
     },
     "/services": {
       "title": "Freight & Transport Services Brisbane | Road Linx Transport",
-      "description": "All 14 Road Linx freight and transport services — general freight, FTL, taxi trucks, tail-lift, semi hire, hot shot, distribution and more across SE QLD.",
+      "description": "All 14 Road Linx freight and transport services: general freight, FTL, taxi trucks, tail-lift, semi hire, hot shot, distribution and more across SE QLD.",
       "keywords": null,
       "robots": [
         "index, follow, max-image-preview:large"
