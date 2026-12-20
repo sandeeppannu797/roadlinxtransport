@@ -17,8 +17,8 @@ const MailIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
 );
 
-const UserIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+const LockIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm3 8V7a3 3 0 1 0-6 0v3h6Zm-3 3.5a1.5 1.5 0 0 0-1 2.62V18a1 1 0 1 0 2 0v-1.88a1.5 1.5 0 0 0-1-2.62Z"/></svg>
 );
 
 const PinIcon = () => (
@@ -51,6 +51,15 @@ const menuLocations = [
   { href: '/locations/northern-nsw', title: 'Northern NSW', sub: 'Tweed, Ballina, Lismore' },
   { href: '/locations/port-of-brisbane', title: 'Port of Brisbane', sub: 'Container cartage' },
 ];
+
+/* "Company" menu: the about-us style pages, grouped to keep the top-level nav short. */
+const menuCompany = [
+  { href: '/fleet', section: 'fleet', title: 'Our Fleet', sub: 'Utes to 24-pallet semis', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l3 3v5a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> },
+  { href: '/industries', section: 'industries', title: 'Industries', sub: 'Who we move freight for', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M2 20h20"/></svg> },
+  { href: '/blog', section: 'blog', title: 'Blog', sub: 'Plain-English freight guides', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg> },
+  { href: '/about', section: 'about', title: 'About Us', sub: 'COR & NHVR compliant', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> },
+];
+const companySections = menuCompany.map((c) => c.section);
 
 const drawerServices = [
   { href: '/services/general-freight-transport', label: 'General Freight Transport' },
@@ -128,6 +137,23 @@ export function Header() {
 
   const navClass = (section: string) => (active === section ? 'is-active' : undefined);
 
+  /*
+   * The dropdowns open on CSS :hover / :focus-within. Client-side navigation
+   * leaves the clicked link focused and the pointer over the menu, so a click
+   * would leave it open: hide it until the pointer leaves or focus returns.
+   */
+  const [closedMenu, setClosedMenu] = useState<string | null>(null);
+  const menuProps = (id: string) => ({
+    className: `has-menu${closedMenu === id ? ' is-closed' : ''}`,
+    onClick: (e: React.MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.nav-menu a')) return;
+      setClosedMenu(id);
+      (document.activeElement as HTMLElement | null)?.blur();
+    },
+    onPointerLeave: () => setClosedMenu(null),
+    onFocus: () => setClosedMenu(null),
+  });
+
   return (
     <>
       <div className="site-topbar">
@@ -137,20 +163,23 @@ export function Header() {
               <PhoneIcon />
               07 3179 7072
             </a>
+            <span className="tb-sep hide-sm" aria-hidden="true" />
             <a className="tb-item hide-sm" href="mailto:admin@roadlinxtransport.com.au">
               <MailIcon />
               admin@roadlinxtransport.com.au
             </a>
-            <span className="tb-item hide-sm" style={{ opacity: 0.7 }}>ABN 25 387 822 327</span>
-            {/* Not hide-sm: account customers need it on phones too. */}
-            <Link className="tb-item" href="/customer-login">
-              <UserIcon />
-              Customer login
-            </Link>
+            <span className="tb-sep hide-md" aria-hidden="true" />
+            <span className="tb-item tb-area hide-md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
+              SE QLD &amp; Northern NSW · After-hours available
+            </span>
           </div>
           <div className="topbar-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
-            SE QLD &amp; Northern NSW · After-hours available
+            {/* Not hide-sm: account customers need it on phones too. */}
+            <Link className="tb-item tb-login" href="/customer-login">
+              <LockIcon />
+              <span>Customer Login</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -163,8 +192,7 @@ export function Header() {
 
           <nav className="primary-nav" aria-label="Primary">
             <ul>
-              <li><Link href="/" className={navClass('home')}>Home</Link></li>
-              <li className="has-menu">
+              <li {...menuProps('services')}>
                 <Link href="/services" className={navClass('services')}>Services
                   <Caret />
                 </Link>
@@ -178,7 +206,7 @@ export function Header() {
                   <Link className="nav-menu-foot" href="/services"><span>View all 14 services</span><ArrowRight /></Link>
                 </div>
               </li>
-              <li className="has-menu">
+              <li {...menuProps('locations')}>
                 <Link href="/locations" className={navClass('locations')}>Locations
                   <Caret />
                 </Link>
@@ -192,18 +220,24 @@ export function Header() {
                   <Link className="nav-menu-foot" href="/locations"><span>All service areas — SE QLD &amp; Northern NSW</span><ArrowRight /></Link>
                 </div>
               </li>
-              <li><Link href="/fleet" className={navClass('fleet')}>Fleet</Link></li>
-              <li><Link href="/industries" className={navClass('industries')}>Industries</Link></li>
-              <li><Link href="/blog" className={navClass('blog')}>Blog</Link></li>
-              <li><Link href="/about" className={navClass('about')}>About</Link></li>
+              <li {...menuProps('company')}>
+                {/* No /company page, so the trigger is a button; the menu opens on hover or focus like the others. */}
+                <button type="button" className={`nav-trigger${companySections.includes(active) ? ' is-active' : ''}`} aria-haspopup="true">Company
+                  <Caret />
+                </button>
+                <div className="nav-menu nav-menu--compact">
+                  <div className="nav-menu-label">About Road Linx</div>
+                  <div className="nav-menu-grid">
+                    {menuCompany.map((c) => (
+                      <Link key={c.href} href={c.href} aria-current={pathname === c.href ? 'page' : undefined}><span className="nm-ic">{c.icon}</span><span className="nm-txt"><strong>{c.title}</strong><span>{c.sub}</span></span></Link>
+                    ))}
+                  </div>
+                </div>
+              </li>
             </ul>
           </nav>
 
           <div className="header-cta">
-            <a className="btn btn-ghost btn-hide-mob" href="tel:0731797072">
-              <PhoneIcon />
-              07 3179 7072
-            </a>
             <Link className="btn btn-accent" href="/quote">Get a quote</Link>
           </div>
 
@@ -253,12 +287,14 @@ export function Header() {
               {drawerLocations.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
             </div>
           </details>
-          <Link href="/fleet">Our Fleet</Link>
-          <Link href="/industries">Industries</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/about">About Us</Link>
+          <details>
+            <summary>Company ▾</summary>
+            <div className="inner-menu">
+              {menuCompany.map((c) => <Link key={c.href} href={c.href}>{c.title}</Link>)}
+            </div>
+          </details>
           <Link href="/contact">Contact</Link>
-          <Link href="/customer-login">Customer login</Link>
+          <Link href="/customer-login">Customer Login</Link>
           <Link className="btn btn-accent btn-block mn-cta" href="/quote">Get a free quote</Link>
           <a className="btn btn-ghost btn-block" href="tel:0731797072" style={{ marginTop: 12 }}>Call 07 3179 7072</a>
         </div>
