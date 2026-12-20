@@ -91,7 +91,7 @@ export function FormSuccess({ title, message, email, againLabel, onAgain }: Form
         {email
           ? <>We&apos;ll get straight back to you at <strong className="fs-email">{email}</strong>.</>
           : <>We&apos;ll get straight back to you.</>}
-        {' '}Need it sooner? Call <a href="tel:0731797072">07 3179 7072</a> — we answer the phone.
+        {' '}Need it sooner? Call <a href="tel:0731797072">07 3179 7072</a>. We answer the phone.
       </p>
       <div className="fs-actions">
         <button className="btn btn-ghost" type="button" onClick={onAgain}>{againLabel}</button>

@@ -33,6 +33,12 @@ export function SiteBehaviors() {
       els.forEach((el) => el.classList.add('is-in'));
       return;
     }
+    // Sections already on screen stay shown; only then does .js-reveal let
+    // the CSS hide the rest until they scroll in (roadlinx.css, section 15).
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
+    });
+    document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }

@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: editorial · theme: brand (Road Linx navy and orange, kept) */
 /* Road Linx — base element styles & a few primitives.
    Lightweight resets + brand defaults applied to bare HTML. */
 
@@ -30,13 +31,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 a { color: var(--text-link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
-/* Eyebrow / overline label */
+/* Small label: sentence case, untracked */
 .ds-overline {
   font-family: var(--font-sans);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-overline);
-  letter-spacing: var(--ls-overline);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-small);
+  letter-spacing: 0;
   color: var(--color-accent-hover);
 }
 

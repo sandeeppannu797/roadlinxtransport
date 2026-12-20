@@ -44,7 +44,7 @@ export function Footer() {
         <div className="container footer-grid">
           <div className="footer-brand">
             <Link href="/"><img src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={200} height={100} loading="lazy" /></Link>
-            <p>A Brisbane freight and transport company moving business freight across South East Queensland and Northern NSW — from a single pallet to full semi-trailer loads. Load-rated equipment, trained drivers, one accountable team.</p>
+            <p>A Brisbane freight and transport company moving business freight across South East Queensland and Northern NSW, from a single pallet to full semi-trailer loads. Load-rated equipment, trained drivers, one accountable team.</p>
             <div className="chip-row" style={{ marginTop: 20 }}>
               <span className="chip"><ShieldCheck />NHVR compliant</span>
               <span className="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg>COR trained</span>
@@ -59,7 +59,7 @@ export function Footer() {
             <h2 className="footer-heading">Services</h2>
             <ul>
               {footerServices.map((s) => <li key={s.href}><Link href={s.href}>{s.label}</Link></li>)}
-              <li><Link href="/services">All services →</Link></li>
+              <li><Link href="/services">All services</Link></li>
             </ul>
           </div>
 
@@ -67,7 +67,7 @@ export function Footer() {
             <h2 className="footer-heading">Service areas</h2>
             <ul>
               {footerLocations.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
-              <li><Link href="/locations">All areas →</Link></li>
+              <li><Link href="/locations">All areas</Link></li>
             </ul>
           </div>
 
@@ -94,7 +94,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          <p>© <FooterYear buildYear={new Date().getFullYear()} /> Road Linx Transport · ABN 25 387 822 327 · All rights reserved.</p>
+          <p className="fb-legal"><span>© <FooterYear buildYear={new Date().getFullYear()} /> Road Linx Transport</span><span>ABN 25 387 822 327</span></p>
           <nav className="fb-links" aria-label="Company">
             {footerCompany.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
             <a href="/documents/terms-and-conditions.pdf" target="_blank" rel="noopener">Terms &amp; conditions</a>

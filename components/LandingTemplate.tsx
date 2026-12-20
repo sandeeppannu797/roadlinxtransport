@@ -115,7 +115,6 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
         <section className="section section--sunken">
           <div className="container">
             <div className="section-head reveal center">
-              <span className="overline">Frequently asked questions</span>
               <h2>{faq.heading}</h2>
             </div>
             <div className="faq-list reveal" style={{ marginInline: 'auto' }}>
