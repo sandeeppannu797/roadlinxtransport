@@ -323,7 +323,7 @@ export const services: LandingPage[] = [
       h1: "Curtainsider & Tautliner Hire in Brisbane",
       lead: null,
       media: {
-        html: '<img src="/assets/img/curtainsider-tautliner-img.jpg" alt="Forklift side-loading a tautliner with its curtains open">',
+        html: '<img src="/assets/img/curtainsider-pallets-loaded.jpg" width="1200" height="900" alt="Tautliner with its curtain pulled back, loaded with wrapped pallets">',
         style: null,
       },
       actions: [
