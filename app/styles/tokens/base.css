@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: editorial · theme: brand (Road Linx navy and orange, kept) */
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: editorial · theme: brand (Road Linx navy and orange, kept) · type: Archivo display (wdth 108), Hanken Grotesk body */
 /* Road Linx — base element styles & a few primitives.
    Lightweight resets + brand defaults applied to bare HTML. */
 
@@ -17,14 +17,15 @@ h1, h2, h3, h4, h5 {
   margin: 0;
   color: var(--text-heading);
   font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-display);
+  font-stretch: var(--display-stretch);
   letter-spacing: var(--ls-tight);
   text-wrap: balance;
 }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-snug); }
 h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
-h4 { font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: var(--fs-h4); letter-spacing: var(--ls-snug); }
+h4 { font-family: var(--font-sans); font-weight: var(--fw-bold); font-stretch: normal; font-size: var(--fs-h4); letter-spacing: var(--ls-snug); }
 
 p { margin: 0 0 1em; text-wrap: pretty; }
 

@@ -101,7 +101,7 @@ img { max-width: 100%; display: block; }
 .section-head h2 { font-size: clamp(1.8rem, 3.4vw, var(--fs-h2)); }
 .section-head p { color: var(--text-muted); font-size: 18px; margin-top: var(--space-4); margin-bottom: 0; }
 
-.mono { font-family: var(--font-mono); font-weight: var(--fw-medium); letter-spacing: -0.01em; }
+.mono { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
 /* ---------------------------------------------------------------------
    3. Buttons
@@ -261,7 +261,7 @@ img { max-width: 100%; display: block; }
 }
 .hero .container { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-8); align-items: center; padding-block: var(--space-11); }
 .hero-copy { max-width: 620px; }
-.hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 60px); line-height: 1.05; letter-spacing: var(--ls-tight); }
+.hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 56px); line-height: 1.05; letter-spacing: var(--ls-tight); }
 .hero-lead { color: var(--text-on-navy); font-size: 18px; line-height: var(--lh-relaxed); margin-top: var(--space-5); opacity: 0.92; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-7); }
 .hero-trust { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-6); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid rgba(255,255,255,0.14); }
@@ -369,7 +369,7 @@ a.service-card:hover .more svg { transform: translateX(3px); }
    --------------------------------------------------------------------- */
 .stat-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
 .stat { text-align: center; padding: var(--space-4); }
-.stat .num { font-family: var(--font-mono); font-weight: var(--fw-semibold); font-size: 2.6rem; font-variant-numeric: tabular-nums; color: var(--orange-400); line-height: 1; }
+.stat .num { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: 2.6rem; font-variant-numeric: tabular-nums; color: var(--orange-400); line-height: 1; }
 .section--navy .stat .num { color: var(--orange-400); }
 .stat .lbl { margin-top: var(--space-3); font-size: var(--fs-small); color: var(--text-on-navy-muted); font-weight: var(--fw-medium); }
 .section:not(.section--navy) .stat .num { color: var(--navy-600); }
@@ -384,7 +384,7 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 }
 .review-stars { margin: 0; color: var(--orange-500); font-size: var(--fs-body); line-height: 1; }
 .review blockquote {
-  margin: 0; font-family: var(--font-display); font-size: 1.375rem; line-height: 1.45;
+  margin: 0; font-family: var(--font-sans); font-weight: var(--fw-medium); font-size: 1.25rem; line-height: 1.5;
   color: var(--ink-900); text-wrap: pretty;
 }
 .review figcaption { margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-small); color: var(--text-muted); }
@@ -415,7 +415,7 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 .faq-q {
   width: 100%; text-align: left; background: none; border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: var(--space-5) 0; font-family: var(--font-display); font-weight: var(--fw-semibold);
+  padding: var(--space-5) 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display);
   font-size: var(--fs-h4); color: var(--ink-900); letter-spacing: var(--ls-snug);
 }
 .faq-q:hover { color: var(--navy-600); }
@@ -621,7 +621,7 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 .post-card .pc-media { aspect-ratio: 16/9; background: var(--navy-700); }
 .post-card .pc-body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .post-card .pc-cat { font-size: var(--fs-caption); letter-spacing: 0; font-weight: var(--fw-semibold); color: var(--color-accent-text); }
-.post-card h3 { font-size: var(--fs-h4); font-family: var(--font-display); font-weight: var(--fw-semibold); color: var(--ink-900); line-height: 1.25; }
+.post-card h3 { font-size: var(--fs-h4); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); color: var(--ink-900); line-height: 1.25; }
 .post-card p { font-size: var(--fs-small); color: var(--text-muted); margin: 0; }
 .post-card .pc-meta { margin-top: auto; padding-top: var(--space-3); font-size: var(--fs-caption); color: var(--ink-400); display: flex; gap: var(--space-3); }
 
@@ -735,7 +735,7 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 aspect-ratio: 4/3.4; box-shadow: var(--shadow-md); }
 .media-figure .img-ph { border-radius: 10px; }
 .media-figure .mf-badge { position: absolute; left: var(--space-4); bottom: var(--space-4); background: #fff; color: var(--ink-900); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-3); }
-.media-figure .mf-badge .mfb-num { font-family: var(--font-mono); font-weight: var(--fw-semibold); font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--orange-500); line-height: 1; }
+.media-figure .mf-badge .mfb-num { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--orange-500); line-height: 1; }
 .media-figure .mf-badge .mfb-lbl { font-size: var(--fs-caption); color: var(--text-muted); line-height: 1.3; }
 .media-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
 .media-strip img{border-radius: 12px;box-shadow: var(--shadow-md);}

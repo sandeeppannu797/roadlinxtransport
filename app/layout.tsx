@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Spectral, Spline_Sans_Mono } from "next/font/google";
+import { Archivo, Hanken_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./styles/roadlinx.css";
 import { Header } from "@/components/Header";
@@ -11,9 +11,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 /* Self-hosted at build time; the CSS reads them through app/styles/tokens/typography.css. */
-const spectral = Spectral({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-spectral" });
+/* Archivo is variable in weight and width; the display tokens widen it to echo the logo. */
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
-const splineMono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-spline-mono" });
 
 /*
  * Site-wide head values. Robots is deliberately not set here: pageMetadata()
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior lets Next turn smooth scrolling off during route
     // changes, so a new page starts at the top instead of gliding there.
-    <html lang="en-AU" data-scroll-behavior="smooth" className={`${spectral.variable} ${hanken.variable} ${splineMono.variable}`}>
+    <html lang="en-AU" data-scroll-behavior="smooth" className={`${archivo.variable} ${hanken.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {/* Site-wide Organization / LocalBusiness knowledge graph (verbatim). */}
