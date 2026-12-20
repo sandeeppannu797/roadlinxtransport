@@ -85,7 +85,7 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
               <h1>{hero.h1}</h1>
               {article && (
                 <p className="ph-meta">
-                  {article.category} · <time dateTime={article.published}>{formatDate(article.published)}</time> · {article.readMinutes} min read
+                  <span>{article.category}</span><time dateTime={article.published}>{formatDate(article.published)}</time><span>{article.readMinutes} min read</span>
                 </p>
               )}
               {hero.lead && <p className="ph-lead" dangerouslySetInnerHTML={{ __html: hero.lead }} />}

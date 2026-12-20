@@ -171,7 +171,7 @@ export function Header() {
             <span className="tb-sep hide-md" aria-hidden="true" />
             <span className="tb-item tb-area hide-md">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
-              SE QLD &amp; Northern NSW · After-hours available
+              SE QLD &amp; Northern NSW, after-hours available
             </span>
           </div>
           <div className="topbar-right">
@@ -186,7 +186,7 @@ export function Header() {
 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container">
-          <Link className="brand" href="/" aria-label="Road Linx Transport — home">
+          <Link className="brand" href="/" aria-label="Road Linx Transport home">
             <img src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={130} height={65} />
           </Link>
 
@@ -217,7 +217,7 @@ export function Header() {
                       <Link key={l.href} href={l.href}><span className="nm-ic"><PinIcon /></span><span className="nm-txt"><strong>{l.title}</strong><span>{l.sub}</span></span></Link>
                     ))}
                   </div>
-                  <Link className="nav-menu-foot" href="/locations"><span>All service areas — SE QLD &amp; Northern NSW</span><ArrowRight /></Link>
+                  <Link className="nav-menu-foot" href="/locations"><span>All service areas in SE QLD &amp; Northern NSW</span><ArrowRight /></Link>
                 </div>
               </li>
               <li {...menuProps('company')}>

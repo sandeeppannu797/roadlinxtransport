@@ -72,7 +72,7 @@ export function QuoteForm() {
         </div>
         <div className="field"><label htmlFor="service">Service needed <Optional /></label>
           <select id="service" name="service" defaultValue={kept('service')}>
-            <option value="">Not sure — recommend one</option>
+            <option value="">Not sure, recommend one</option>
             {serviceOptions.map((o) => <option key={o}>{o}</option>)}
           </select>
         </div>
@@ -84,7 +84,7 @@ export function QuoteForm() {
         </div>
         <SubmitButton pendingLabel="Sending…">Send quote request</SubmitButton>
         <p className="form-note">
-          Prefer to talk? Call <a href="tel:0731797072">07 3179 7072</a>. We only use your details to reply —{' '}
+          Prefer to talk? Call <a href="tel:0731797072">07 3179 7072</a>. We only use your details to reply. See our{' '}
           <Link href="/privacy-compliance#privacy">privacy policy</Link>.
         </p>
       </form>

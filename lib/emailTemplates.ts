@@ -208,8 +208,8 @@ export function quoteEmailHtml(q: QuoteEmail): string {
       detailsTable([
         { label: 'Pickup Suburb', html: value(q.pickup) },
         { label: 'Delivery Suburb', html: value(q.delivery) },
-        // The form's empty option is labelled "Not sure — recommend one".
-        { label: 'Service Needed', html: value(q.service, 'strong', 'Not sure — recommend one') },
+        // The form's empty option is labelled "Not sure, recommend one".
+        { label: 'Service Needed', html: value(q.service, 'strong', 'Not sure, recommend one') },
         { label: 'Load', html: value(q.load, 'plain') },
         { label: 'When', html: value(q.when, 'accent') },
       ]) +

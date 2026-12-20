@@ -32,7 +32,7 @@ export default function Quote() {
               <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Get a Quote</span></nav>
               <span className="overline" style={{ color: 'var(--orange-300)' }}>Get a quote</span>
               <h1>Tell us what you&apos;re moving</h1>
-              <p className="ph-lead">Give us the pickup, delivery, load and timing. We&apos;ll match the right truck to the job and come back with a straight price — no run-around.</p>
+              <p className="ph-lead">Give us the pickup, delivery, load and timing. We&apos;ll match the right truck to the job and come back with a straight price, no run-around.</p>
             </div>
             <div className="ph-media" style={{ aspectRatio: 'unset' }}><img src="/assets/img/get-in-touch-img.jpg" alt="" /></div>
           </div>

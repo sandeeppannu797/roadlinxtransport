@@ -185,7 +185,7 @@ export function TruckFinder() {
 
         <Choice legend="When does it need to move?" name="tf-timing" value={answers.timing} onChange={set('timing')} options={[
           { value: 'booked', label: 'Booked ahead' },
-          { value: 'urgent', label: 'Today — it’s urgent' },
+          { value: 'urgent', label: 'Today, it’s urgent' },
         ]} />
       </div>
 
