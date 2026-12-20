@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { staticPages } from '@/content/pages';
 import { pageMetadata } from '@/lib/meta';
@@ -30,11 +31,10 @@ export default function Quote() {
           <div className="container">
             <div className="ph-copy">
               <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Get a Quote</span></nav>
-              <span className="overline" style={{ color: 'var(--orange-300)' }}>Get a quote</span>
               <h1>Tell us what you&apos;re moving</h1>
               <p className="ph-lead">Give us the pickup, delivery, load and timing. We&apos;ll match the right truck to the job and come back with a straight price, no run-around.</p>
             </div>
-            <div className="ph-media" style={{ aspectRatio: 'unset' }}><img src="/assets/img/get-in-touch-img.jpg" alt="" /></div>
+            <div className="ph-media" style={{ aspectRatio: 'unset' }}><Image src="/assets/img/get-in-touch-img.jpg" alt="" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 45vw" preload /></div>
           </div>
         </section>
 
@@ -44,7 +44,6 @@ export default function Quote() {
 
             <aside>
               <div className="aside-card">
-                <span className="overline">Why Road Linx</span>
                 <h3>What you get</h3>
                 {benefits.map((b, i) => (
                   <div className="contact-row" key={b} style={i === 0 ? { borderTop: 'none' } : undefined}>

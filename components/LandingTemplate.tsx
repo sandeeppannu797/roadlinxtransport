@@ -11,11 +11,6 @@ import { QuoteSidebar } from './QuoteSidebar';
 
 export type LandingVariant = 'location' | 'service' | 'blog';
 
-const sidebarOverline: Record<string, string> = {
-  location: 'Local freight',
-  service: 'Get moving',
-};
-
 const PlusIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
 );
@@ -81,7 +76,6 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
                   </span>
                 ))}
               </nav>
-              <span className="overline" style={{ color: 'var(--orange-300)' }}>{hero.overline}</span>
               <h1>{hero.h1}</h1>
               {article && (
                 <p className="ph-meta">
@@ -107,7 +101,7 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
           <section className="section">
             <div className="container layout-aside">
               <div className="prose" style={toStyle(page.proseStyle)} dangerouslySetInnerHTML={{ __html: page.proseHtml }} />
-              <QuoteSidebar overline={sidebarOverline[variant]} />
+              <QuoteSidebar />
             </div>
           </section>
         )}
@@ -134,7 +128,6 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
         <section className="section">
           <div className="container">
             <div className="section-head reveal">
-              <span className="overline">{related.overline}</span>
               <h2>{related.heading}</h2>
             </div>
             <div className="grid grid-3">
@@ -158,7 +151,7 @@ export function LandingTemplate({ page, variant }: { page: LandingPage; variant:
                 </div>
                 <div className="cta-actions">
                   <Link className="btn btn-accent btn-lg" href="/quote">Get a free quote</Link>
-                  <a className="btn btn-onnavy btn-lg" href="tel:0731797072">Call 07 3179 7072</a>
+                  <a className="btn btn-onnavy-ghost btn-lg" href="tel:0731797072">Call 07 3179 7072</a>
                 </div>
               </div>
             </div>

@@ -21,7 +21,6 @@ export default function TruckFinderPage() {
               <Link href="/fleet">Fleet</Link><span className="sep">/</span>
               <span>Truck finder</span>
             </nav>
-            <span className="overline">Truck finder</span>
             <h1>Which truck do I need?</h1>
             <p className="ph-lead">Answer a few quick questions about your freight and we&apos;ll suggest the right vehicle, from a one-tonne ute to a 24-pallet semi. Then get a quote in one click.</p>
           </div>

@@ -1,15 +1,14 @@
 /*
  * Quote-CTA aside, ported verbatim from legacy partials/location-side-bar.php
- * and service-side-bar.php — the two files are identical except for the
- * overline text ("Local freight" on locations, "Get moving" on services).
+ * and service-side-bar.php. The legacy label above "Get a quote" ("Local
+ * freight" / "Get moving") is gone: it only repeated the heading.
  */
 import Link from 'next/link';
 
-export function QuoteSidebar({ overline }: { overline: string }) {
+export function QuoteSidebar() {
   return (
     <aside>
       <div className="aside-card">
-        <span className="overline">{overline}</span>
         <h3>Get a quote</h3>
         <p style={{ color: 'var(--text-muted)', fontSize: 'var(--fs-small)', marginBottom: 'var(--space-4)' }}>Tell us the pickup, delivery and timing and we will match the right truck and confirm a straight price.</p>
         <Link className="btn btn-accent btn-block" href="/quote">Get a free quote</Link>

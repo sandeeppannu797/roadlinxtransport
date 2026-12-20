@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { staticPages } from '@/content/pages';
 import { pageMetadata } from '@/lib/meta';
@@ -19,11 +20,10 @@ export default function Contact() {
           <div className="container">
             <div className="ph-copy">
               <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Contact</span></nav>
-              <span className="overline" style={{ color: 'var(--orange-300)' }}>Get in touch</span>
               <h1>Talk to the team</h1>
               <p className="ph-lead">One phone number, one team, one point of accountability for your freight. Call us, email us, or send a message and we&apos;ll get straight back to you.</p>
             </div>
-            <div className="ph-media" style={{ aspectRatio: 'unset' }}><img src="/assets/img/truck-operator.jpg" alt="" /></div>
+            <div className="ph-media" style={{ aspectRatio: 'unset' }}><Image src="/assets/img/truck-operator.jpg" alt="" width={1448} height={1086} sizes="(max-width: 900px) 100vw, 45vw" preload /></div>
           </div>
         </section>
 
@@ -46,7 +46,6 @@ export default function Contact() {
 
             <aside>
               <div className="aside-card">
-                <span className="overline">Road Linx Transport</span>
                 <h3>Business details</h3>
                 <div className="contact-row" style={{ borderTop: 'none' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><a href={MAPS_URL} target="_blank" rel="noopener" style={{ fontSize: 'var(--fs-small)' }}>{ADDRESS.street}, {ADDRESS.suburb} {ADDRESS.state} {ADDRESS.postcode}</a></div>
                 <div className="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span style={{ fontSize: 'var(--fs-small)' }}>7 days, after-hours available</span></div>

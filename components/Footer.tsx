@@ -1,4 +1,5 @@
 /* Global footer. */
+import Image from 'next/image';
 import Link from 'next/link';
 import { ADDRESS, FACEBOOK_URL, GOOGLE_PROFILE_URL, MAPS_URL } from '@/lib/site';
 import { FooterYear } from './FooterYear';
@@ -43,7 +44,7 @@ export function Footer() {
       <div className="footer-main">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <Link href="/"><img src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={200} height={100} loading="lazy" /></Link>
+            <Link href="/"><Image src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={200} height={100} /></Link>
             <p>A Brisbane freight and transport company moving business freight across South East Queensland and Northern NSW, from a single pallet to full semi-trailer loads. Load-rated equipment, trained drivers, one accountable team.</p>
             <div className="chip-row" style={{ marginTop: 20 }}>
               <span className="chip"><ShieldCheck />NHVR compliant</span>

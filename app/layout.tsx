@@ -5,6 +5,7 @@ import "./styles/roadlinx.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SiteBehaviors } from "@/components/SiteBehaviors";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { GA_ID, ORG_JSONLD, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -43,13 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-AU" data-scroll-behavior="smooth" className={`${spectral.variable} ${hanken.variable} ${splineMono.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        {/* Reveal-on-scroll sections start hidden and are shown by SiteBehaviors; without JS, show them. */}
-        <noscript><style>{`.reveal{opacity:1;transform:none}`}</style></noscript>
         {/* Site-wide Organization / LocalBusiness knowledge graph (verbatim). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_JSONLD }} />
         <Header />
         {children}
         <Footer />
+        <MobileActionBar />
         <Analytics />
         <SpeedInsights />
         <SiteBehaviors />

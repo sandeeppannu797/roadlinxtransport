@@ -5,6 +5,7 @@
  * the mobile drawer. Sticky scroll state and active-nav highlighting are
  * ported from the legacy site.js.
  */
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -187,7 +188,7 @@ export function Header() {
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container">
           <Link className="brand" href="/" aria-label="Road Linx Transport home">
-            <img src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={130} height={65} />
+            <Image src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={130} height={65} preload />
           </Link>
 
           <nav className="primary-nav" aria-label="Primary">
@@ -267,7 +268,7 @@ export function Header() {
           onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpenOn(null); }}
         >
           <div className="mn-head">
-            <img src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={80} height={40} />
+            <Image src="/assets/img/roadlinx-logo.png" alt="Road Linx Transport" width={80} height={40} />
             <button ref={closeRef} className="mn-close" aria-label="Close menu" onClick={dismiss}>
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
