@@ -5,7 +5,6 @@ import "./styles/roadlinx.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SiteBehaviors } from "@/components/SiteBehaviors";
-import { MobileActionBar } from "@/components/MobileActionBar";
 import { GA_ID, ORG_JSONLD, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -49,7 +48,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
-        <MobileActionBar />
         <Analytics />
         <SpeedInsights />
         <SiteBehaviors />

@@ -167,9 +167,19 @@ img { max-width: 100%; display: block; }
 .site-topbar a.tb-login svg { opacity: 1; }
 .site-topbar a.tb-login:hover { color: var(--orange-300); }
 .site-topbar a.tb-login:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-/* Phones: "Login" and no icons, so both links fit beside the phone number. */
+/* Phones: "Login" instead of "Customer Login", so both links and their icons fit beside the phone number. */
 @media (max-width: 480px) {
-  .site-topbar .tb-long, .site-topbar a.tb-login svg { display: none; }
+  .site-topbar .tb-long { display: none; }
+  .site-topbar .container { gap: var(--space-3); }
+  .topbar-right { gap: var(--space-3); }
+  .site-topbar .tb-item { white-space: nowrap; }
+}
+/* Smallest phones: the number loses its icon and the links step down a size. */
+@media (max-width: 360px) {
+  .site-topbar .container { padding-inline: var(--space-4); }
+  .topbar-left .tb-item svg { display: none; }
+  .site-topbar a.tb-login { font-size: 14px; gap: 5px; }
+  .site-topbar a.tb-login svg { width: 15px; height: 15px; }
 }
 /* Thin vertical divider between top-bar items. */
 .tb-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.25); }
@@ -908,14 +918,21 @@ aspect-ratio: 4/3.4; box-shadow: var(--shadow-md); }
   /* Photo and rating card stay on tablets and phones, below the text. */
   .hero-media { max-width: 560px; margin-bottom: var(--space-5); }
   .hero-card { left: var(--space-4); }
-  .site-header .container {display: grid;grid-template-columns: 1fr 1fr .2fr;}
   .layout-aside { grid-template-columns: 1fr; }
   .aside-card { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .primary-nav { display: none; }
-  .nav-toggle { display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  /* No nav to push them apart: the quote button and menu button sit together on the right. */
+  .site-header .container { gap: var(--space-3); }
+  .header-cta { margin-left: auto; }
+  .nav-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; cursor: pointer; }
   .nav-toggle svg { width: 24px; height: 24px; color: var(--navy-700); }
   .hero-copy {max-width: 100%;}
+}
+/* Smallest phones: trim the header so the menu button stays inside the margin. */
+@media (max-width: 360px) {
+  .site-header .container { gap: var(--space-2); padding-inline: var(--space-4); }
+  .header-cta .btn-accent { padding-inline: 0.7em; }
 }
 @media (max-width: 900px) { 
     .page-hero.has-media .container { grid-template-columns: 1fr; }
@@ -955,23 +972,8 @@ aspect-ratio: 4/3.4; box-shadow: var(--shadow-md); }
 /* .mn-panel a sets dark link text, so the button restates its white. */
 .mobile-nav .mn-panel a.mn-cta, .mobile-nav .mn-panel a.mn-cta:hover { margin-top: var(--space-4); color: var(--white); }
 
-/* Phone-only action bar (components/MobileActionBar.tsx): call or quote,
-   always in thumb reach. Sits under the mobile drawer (z 200). */
-.action-bar { display: none; }
-@media (max-width: 760px) {
-  .action-bar {
-    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
-    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
-    background: var(--white); border-top: 1px solid var(--line); box-shadow: var(--shadow-lg);
-  }
-  .action-bar .btn { min-height: 48px; padding-inline: var(--space-3); white-space: nowrap; }
-  /* Keep the footer's last line clear of the bar. */
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-}
-
 @media print {
-    .site-header, .site-topbar, .site-footer, .cta-band, .nav-toggle, .action-bar { display: none !important; } }
+    .site-header, .site-topbar, .site-footer, .cta-band, .nav-toggle { display: none !important; } }
 @media(max-width: 600px){
 .trust-strip {gap: 15px;row-gap: 22px;}
 .trust-strip {display: grid;grid-template-columns: 1fr 1fr;}
