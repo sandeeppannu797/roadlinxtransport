@@ -1,5 +1,9 @@
 /* TransVirtual status names in the words /track shows customers. */
 
+/** Shown when a lookup can't be made, on the server or on the way to it. */
+export const ERR_UNAVAILABLE =
+  "Tracking isn't available right now. Please try again in a minute, or call us on 07\u00a03179\u00a07072.";
+
 /** Picks the stop and what the truck shows on /track. */
 export type StatusStage = 'booked' | 'transit' | 'depot' | 'delivery' | 'done';
 

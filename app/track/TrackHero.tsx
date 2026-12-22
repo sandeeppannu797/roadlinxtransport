@@ -6,16 +6,27 @@ import { trackConsignment, type TrackState } from './actions';
 import { StatusChip } from './StatusChip';
 import { TrackStops } from './TrackStops';
 import { Truck } from './Truck';
+import { ERR_UNAVAILABLE } from '@/lib/consignmentStatus';
 import { HONEYPOT_FIELD } from '@/lib/formState';
 import { FormError, SubmitButton } from '@/components/FormFeedback';
 
 const EMPTY: TrackState = { error: '' };
 
+/* The firewall answers 429 before the action runs, and a phone can lose its
+ * signal. Uncaught, either would replace the whole page with an error. */
+async function track(prev: TrackState, data: FormData): Promise<TrackState> {
+  try {
+    return await trackConsignment(prev, data);
+  } catch {
+    return { error: ERR_UNAVAILABLE, number: String(data.get('number') ?? '') };
+  }
+}
+
 /* The first screen. The heading and form never move: the answer appears in
  * space kept for it beside them (below them on a phone), and an error takes
  * the place of the hint. */
 export function TrackHero() {
-  const [state, formAction] = useActionState(trackConsignment, EMPTY);
+  const [state, formAction] = useActionState(track, EMPTY);
   const { result } = state;
   const panelRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);

@@ -1,6 +1,6 @@
 'use server';
 
-import { describeStatus, formatStatusTime, needsPickupCheck, type StatusStage, type StatusTone } from '@/lib/consignmentStatus';
+import { describeStatus, ERR_UNAVAILABLE, formatStatusTime, needsPickupCheck, type StatusStage, type StatusTone } from '@/lib/consignmentStatus';
 import { field, isBot } from '@/lib/formState';
 import { getConsignmentStatus, isAwaitingPickup } from '@/lib/transvirtual';
 
@@ -14,8 +14,6 @@ export interface TrackState {
 const ERR_NUMBER = 'Please enter your consignment number.';
 const ERR_NOT_FOUND =
   "We couldn't find a job with that consignment number. Check it and try again, or call us on 07\u00a03179\u00a07072.";
-const ERR_UNAVAILABLE =
-  "Tracking isn't available right now. Please try again in a minute, or call us on 07\u00a03179\u00a07072.";
 
 /* Anyone can look up any number, and numbers run in sequence. So this returns
  * only the status and its time, never who or where the freight is for. */
