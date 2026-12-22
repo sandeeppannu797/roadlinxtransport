@@ -247,7 +247,7 @@ export function Header() {
           </nav>
 
           <div className="header-cta">
-            <Link className="btn btn-accent" href="/quote">Get a quote</Link>
+            <Link className="btn btn-accent" href="/quote">Get a quote<ArrowRight /></Link>
           </div>
 
           <button

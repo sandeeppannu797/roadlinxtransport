@@ -13,6 +13,7 @@ import { SITE_URL } from '@/lib/site';
 const NAVY = '#172E44';
 const ORANGE = '#E97B21';
 const ORANGE_TEXT = '#CF6A12'; // darker accent for small text on white
+const ORANGE_BUTTON = '#C44A00'; // --color-action: white text on it is 4.9:1
 const BODY = '#344456';
 const MUTED = '#6B7785';
 const FAINT = '#9AA4AF';
@@ -101,8 +102,8 @@ function messageBox(v: string, blank: string): string {
 
 /** `href` must already be safe for an attribute (mailtoHref/telHref output). */
 function button(label: string, href: string, solid: boolean): string {
-  const fill = solid ? ORANGE : '#FFFFFF';
-  const edge = solid ? ORANGE : NAVY;
+  const fill = solid ? ORANGE_BUTTON : '#FFFFFF';
+  const edge = solid ? ORANGE_BUTTON : NAVY;
   return (
     '<table class="rl-btn" role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-block;vertical-align:top;margin:0 12px 12px 0;">' +
     `<tr><td bgcolor="${fill}" style="background:${fill};border:1px solid ${edge};border-radius:6px;">` +
