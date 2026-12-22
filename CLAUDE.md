@@ -192,6 +192,11 @@ checks in `verify-seo.mjs`.
   The widget's inputs have no labels, so the component adds `aria-label`
   and `autocomplete` whenever it renders. Its styles (`.tv-login …` in
   `roadlinx.css`) out-rank TransVirtual's stylesheet, which loads later.
+  Failures show a code (`TV-REFUSED`, `TV-UNREACHABLE`, `TV-TIMEOUT`,
+  `TV-OFFLINE`; `FAILURES` in the component) under a
+  coloured chip, with the step and time folded beneath it, and log the failed
+  path to the console. A failed login shows below the form so the fields stay put. The codes are ours: the browser can't read
+  TransVirtual's HTTP status, so "HTTP 429" in the text is an inference.
 - `/sitemap.xml` and `/robots.txt` are generated from the content collections
   and filter out `noindex` pages (51 of 53 URLs).
 - Security headers are set in `next.config.ts` `headers()`. There is no CSP:
