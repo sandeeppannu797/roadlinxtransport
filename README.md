@@ -21,7 +21,7 @@ Page content is data in `content/`, edited directly:
 | `content/locations.ts` | the 15 location landing pages |
 | `content/services.ts` | the 15 service landing pages |
 | `content/blog.ts` | the 10 blog posts |
-| `content/pages.ts` | home, about, fleet, industries, privacy & compliance, the three hub pages, and the head tags for quote, contact and the truck finder |
+| `content/pages.ts` | home, about, fleet, industries, privacy & compliance, the three hub pages, and the head tags for quote, contact, tracking and the truck finder |
 
 Prose and FAQ answers are HTML strings. All 40 landing pages render through
 one component, `components/LandingTemplate.tsx`, which also builds each page's
@@ -80,6 +80,17 @@ Before the forms will send:
 
 If the key is missing or Resend rejects a message, the forms show "Sorry,
 something went wrong" and log the error server-side.
+
+## Freight tracking
+
+`/track` looks up a consignment through the TransVirtual API
+(`lib/transvirtual.ts`) and shows its status and when it last changed. It needs
+`TRANSVIRTUAL_NUMBER` and `TRANSVIRTUAL_AUTH_TOKEN` in the Vercel project
+environment; without them the page says tracking isn't available. The API allows
+10 requests a minute for the whole account, and a lookup uses one or two, so a
+Vercel Firewall rule should limit `POST` requests to `/track` per IP address.
+
+Never commit real consignment numbers: this repository is public.
 
 ## Sitemap, robots and redirects
 

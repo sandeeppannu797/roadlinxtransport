@@ -30,6 +30,7 @@ const footerCompany = [
   { href: '/industries', label: 'Industries' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
+  { href: '/track', label: 'Track freight' },
   { href: '/customer-login', label: 'Customer login' },
   { href: '/privacy-compliance', label: 'Privacy & compliance' },
 ];

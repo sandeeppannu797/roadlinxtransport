@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     staticPages['privacy-compliance'].head,
     staticPages.quote.head,
     staticPages.contact.head,
+    staticPages.track.head,
     ...locations.map((l) => l.head),
     ...services.map((s) => s.head),
   ];

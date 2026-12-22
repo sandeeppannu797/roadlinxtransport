@@ -28,6 +28,7 @@ export default function CustomerLogin() {
           <div className="card form-card tv-login-card">
             <h2>Log in to your account</h2>
             <TransVirtualLogin />
+            <p className="tv-login-track">Just checking on a delivery? <Link href="/track">Track it without logging in</Link>.</p>
           </div>
 
           <aside>

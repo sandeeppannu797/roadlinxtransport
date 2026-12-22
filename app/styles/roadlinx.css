@@ -49,6 +49,16 @@
   /* Orange text on light grounds: --orange-600 is 3.6:1 on white, this is 5.5:1. */
   --color-accent-text:    var(--orange-700);
   --header-h: 76px;
+
+  /* Freight tracking: one colour per status. White text on each is at least
+     5:1, except the orange, which takes navy. */
+  --tone-booked: #7D3C72;
+  --tone-transit: #1C69AD;
+  --tone-depot: #0C6F7C;
+  --tone-delivery: var(--orange-500);
+  --tone-done: #1E7A4C;
+  --tone-closed: #14503A;
+  --tone-unknown: var(--ink-600);
 }
 
 ::selection { background: var(--orange-200); color: var(--ink-900); }
@@ -155,6 +165,10 @@ img { max-width: 100%; display: block; }
 .site-topbar a.tb-login svg { opacity: 1; }
 .site-topbar a.tb-login:hover { color: var(--orange-300); }
 .site-topbar a.tb-login:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Phones: "Login" and no icons, so both links fit beside the phone number. */
+@media (max-width: 480px) {
+  .site-topbar .tb-long, .site-topbar a.tb-login svg { display: none; }
+}
 /* Thin vertical divider between top-bar items. */
 .tb-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.25); }
 
@@ -589,6 +603,116 @@ a.service-card:hover .more svg { transform: translateX(3px); }
 .form-success .fs-actions { margin-top: var(--space-6); display: flex; justify-content: center; }
 @keyframes form-success-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fs-check-draw { to { stroke-dashoffset: 0; } }
+
+/* Freight tracking (app/track/): navy like the other page heroes. The search
+   is on the left and never moves; the second row of the right column is kept
+   tall enough for the answer, above a small truck on the road at the foot. */
+.track-hero { border-bottom: var(--space-6) solid var(--navy-900); }
+.track-hero::before { display: none; }
+.track-top {
+  width: 100%; max-width: var(--container-max); margin-inline: auto; padding: var(--space-7) var(--space-6) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(300px, auto) auto; column-gap: var(--space-9);
+}
+.track-top .breadcrumbs { grid-column: 1 / -1; }
+.track-search { grid-area: 2 / 1 / span 2; padding-bottom: var(--space-7); }
+.track-result { grid-area: 2 / 2; align-self: start; }
+.track-truck { grid-area: 3 / 2; padding-top: var(--space-6); }
+.track-hero h1 { color: var(--white); font-size: clamp(2.5rem, 4.6vw, 3.5rem); line-height: var(--lh-tight); margin: 0; min-width: 0; overflow-wrap: break-word; }
+.track-hero .ph-lead { text-wrap: balance; }
+
+.track-form { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 0 var(--space-3); align-items: end; margin-top: var(--space-6); }
+.track-form .field { margin: 0; }
+.track-form .field label { color: var(--white); font-size: var(--fs-body); }
+.track-form .field input { height: 60px; font-size: 1.5rem; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.track-form .btn { height: 60px; padding-inline: var(--space-3); box-shadow: none; white-space: nowrap; }
+.track-form .btn-accent:focus-visible { outline-color: var(--white); }
+.track-hint { grid-column: 1 / -1; margin-top: var(--space-3); color: var(--text-on-navy); font-size: var(--fs-small); line-height: var(--lh-normal); }
+.track-hint .form-alert { margin: 0; }
+
+.track-result { padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--white); color: var(--text-body); scroll-margin-block: calc(var(--header-h) + var(--space-4)) var(--space-4); }
+.track-result h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: var(--lh-tight); margin: 0; min-width: 0; overflow-wrap: break-word; }
+.track-result h2:focus { outline: none; }
+.track-result p { margin: var(--space-3) 0 0; font-size: var(--fs-lead); line-height: var(--lh-snug); }
+.track-result dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-3) var(--space-4); margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--line-cool); }
+.track-result dt { color: var(--text-muted); font-size: var(--fs-small); }
+.track-result dd { margin: 0; color: var(--text-heading); font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+
+.tone-booked { --tone: var(--tone-booked); }
+.tone-transit { --tone: var(--tone-transit); }
+.tone-depot { --tone: var(--tone-depot); }
+.tone-delivery { --tone: var(--tone-delivery); --tone-ink: var(--navy-800); }
+.tone-done { --tone: var(--tone-done); }
+.tone-closed { --tone: var(--tone-closed); }
+.tone-unknown { --tone: var(--tone-unknown); }
+.status-chip { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.7em; border-radius: var(--radius-sm); background: var(--tone); color: var(--tone-ink, var(--white)); line-height: var(--lh-snug); }
+.status-chip svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.track-result .status-chip { gap: 0.3em; padding: 0.16em 0.4em 0.2em; border-radius: var(--radius-md); line-height: var(--lh-tight); }
+.track-result .status-chip svg { width: 0.85em; height: 0.85em; }
+
+.track-stops { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.track-stops li { padding-top: var(--space-2); border-top: 6px solid var(--navy-100); color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-snug); }
+.track-stops .is-passed { border-color: var(--tone); color: var(--text-body); }
+.track-stops .is-current { border-color: var(--tone); color: var(--text-heading); font-weight: var(--fw-bold); }
+
+.truck { display: block; width: 100%; height: auto; }
+.truck-curtain { transform-box: fill-box; transform-origin: right; }
+.is-open .truck-curtain { transform: scaleX(0.09); }
+.is-open .truck-logo { opacity: 0; }
+
+.track-guide { background: var(--white); }
+.track-more { background: var(--navy-50); }
+.track-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-6) var(--space-9); align-items: start; }
+.track-split h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin: 0; text-wrap: balance; }
+.status-guide { margin: 0; }
+.status-guide > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-2) var(--space-6); align-items: center; padding-block: var(--space-4); border-top: 1px solid var(--line-cool); }
+.status-guide > div:first-child { padding-top: var(--space-2); border-top: 0; }
+.status-guide dt { font-size: var(--fs-body); font-weight: var(--fw-bold); }
+.status-guide dd { margin: 0; color: var(--text-body); font-size: var(--fs-body); }
+.track-help p { margin: 0; color: var(--text-body); font-size: var(--fs-lead); max-width: 52ch; }
+.track-help-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* On the road the truck pulls up a little; otherwise its curtain opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .track-result { animation: track-result 0.3s var(--ease-out); }
+  .truck.is-moving { animation: truck-pull-up 1.6s var(--ease-out); }
+  .is-moving .truck-wheel { animation: truck-wheels 1.6s var(--ease-out); }
+  .is-open .truck-curtain { animation: truck-curtain 1.4s 0.2s var(--ease-in-out) backwards; }
+  .is-open .truck-logo { animation: truck-logo 0.3s 0.2s backwards; }
+}
+@keyframes track-result { from { opacity: 0; } }
+@keyframes truck-pull-up { from { transform: translateX(-5%); } }
+@keyframes truck-wheels { from { transform: rotate(-120deg); } }
+@keyframes truck-curtain { from { transform: none; } }
+@keyframes truck-logo { from { opacity: 1; } }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .track-top { column-gap: var(--space-7); grid-template-rows: auto minmax(366px, auto) auto; }
+}
+@media (max-width: 900px) {
+  .track-top { display: flex; flex-direction: column; padding-top: var(--space-6); }
+  .track-search { padding-bottom: 0; }
+  .track-result { align-self: stretch; margin-top: var(--space-6); }
+  .track-truck { align-self: flex-end; width: min(100%, 440px); padding-top: var(--space-7); }
+  .track-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .track-top { padding-inline: var(--space-5); }
+  /* Clear of the call and quote bar at the foot of the screen. */
+  .track-result { padding: var(--space-5); scroll-margin-bottom: 90px; }
+  .track-result dl { grid-template-columns: minmax(0, 1fr); }
+  .track-stops { gap: var(--space-1); }
+  .track-stops li { font-size: clamp(var(--fs-caption), 3.3vw, var(--fs-small)); }
+  .track-form { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .track-hint { margin-top: 0; }
+  .status-guide > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .track-top { padding-inline: var(--space-4); }
+  .track-result { padding: var(--space-4); }
+  .track-stops li { font-size: var(--fs-overline); }
+}
+
+.tv-login-track { margin: var(--space-5) 0 0; color: var(--text-muted); font-size: var(--fs-small); }
 
 /* TransVirtual login widget (components/TransVirtualLogin.tsx). Its own
    stylesheet loads after this one, with rules like

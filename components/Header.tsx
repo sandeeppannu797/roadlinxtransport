@@ -22,6 +22,10 @@ const LockIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm3 8V7a3 3 0 1 0-6 0v3h6Zm-3 3.5a1.5 1.5 0 0 0-1 2.62V18a1 1 0 1 0 2 0v-1.88a1.5 1.5 0 0 0-1-2.62Z"/></svg>
 );
 
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+);
+
 const PinIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
 );
@@ -176,10 +180,14 @@ export function Header() {
             </span>
           </div>
           <div className="topbar-right">
-            {/* Not hide-sm: account customers need it on phones too. */}
+            {/* Not hide-sm: customers need both on phones too. */}
+            <Link className="tb-item tb-login" href="/track">
+              <SearchIcon />
+              <span>Track freight</span>
+            </Link>
             <Link className="tb-item tb-login" href="/customer-login">
               <LockIcon />
-              <span>Customer Login</span>
+              <span><span className="tb-long">Customer </span>Login</span>
             </Link>
           </div>
         </div>
@@ -295,6 +303,7 @@ export function Header() {
             </div>
           </details>
           <Link href="/contact">Contact</Link>
+          <Link href="/track">Track Freight</Link>
           <Link href="/customer-login">Customer Login</Link>
           <Link className="btn btn-accent btn-block mn-cta" href="/quote">Get a free quote</Link>
           <a className="btn btn-ghost btn-block" href="tel:0731797072" style={{ marginTop: 12 }}>Call 07 3179 7072</a>

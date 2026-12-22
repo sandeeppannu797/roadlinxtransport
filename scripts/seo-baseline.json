@@ -75,7 +75,8 @@
       "/services/hot-shot-same-day-freight",
       "/services/semi-trailer-hire",
       "/services/tail-lift-tailgate-delivery",
-      "/services/taxi-truck-hire"
+      "/services/taxi-truck-hire",
+      "/track"
     ]
   },
   "pages": {
@@ -7595,6 +7596,52 @@
       "links": [
         "/services/after-hours-time-slot-delivery"
       ]
+    },
+    "/track": {
+      "title": "Track Your Freight | Road Linx Transport",
+      "description": "Track a Road Linx Transport delivery. Enter your consignment number to see the current status of your freight, no login needed.",
+      "keywords": null,
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://roadlinxtransport.com.au/track"
+      ],
+      "ogTitle": "Track Your Freight | Road Linx Transport",
+      "ogDescription": "Track a Road Linx Transport delivery. Enter your consignment number to see the current status of your freight, no login needed.",
+      "ogUrl": "https://roadlinxtransport.com.au/track",
+      "ogImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
+      "ogSiteName": "Road Linx Transport",
+      "ogType": "website",
+      "ogLocale": "en_AU",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Track Your Freight | Road Linx Transport",
+      "twitterDescription": "Track a Road Linx Transport delivery. Enter your consignment number to see the current status of your freight, no login needed.",
+      "twitterImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
+      "h1": [
+        "Track your freight"
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://roadlinxtransport.com.au/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Track freight",
+              "item": "https://roadlinxtransport.com.au/track"
+            }
+          ]
+        }
+      ],
+      "links": []
     }
   }
 }

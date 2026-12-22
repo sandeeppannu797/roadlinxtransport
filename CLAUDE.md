@@ -75,7 +75,7 @@ org-schema change is one hunk.
 - `content/pages.ts` — home, about, fleet, industries, privacy-compliance and
   the three hub indexes, whose `<main>` HTML `components/StaticPage.tsx`
   renders whole. It also holds the head values for `/quote`, `/contact`,
-  `/fleet/truck-finder` and `/customer-login`; their bodies are JSX in
+  `/fleet/truck-finder`, `/track` and `/customer-login`; their bodies are JSX in
   `app/`, and their `mainHtml` is empty.
 - Prose and FAQ answers are raw HTML rendered with `dangerouslySetInnerHTML`.
 - Landing-page FAQPage JSON-LD is generated from `faq.items` by
@@ -156,6 +156,30 @@ checks in `verify-seo.mjs`.
   has not confirmed. "Get a quote for this" links to
   `/quote?service=…&load=…`, and `QuoteForm` fills those fields from the
   query on the client; `service` must match one of its options.
+- `/track` (`app/track/`, `lib/transvirtual.ts`, `lib/consignmentStatus.ts`)
+  looks up a consignment by number alone (the owner chose simplicity over a
+  postcode check) and shows only the status and its time. Numbers run in
+  sequence, so anyone can look up any job: don't add names, places or other
+  details without adding a check first. Numbers are text (leading zeros
+  count). The API allows 10 requests a minute for the whole account (509 over
+  it). It reports `OnDelivery` for a job whose driver has only accepted the
+  pickup; the consignment's `PickupRequest` flag corrects that, and is
+  requested only for that status. Unlisted
+  statuses show "In progress" and are logged. `TRANSVIRTUAL_API_BASE` points
+  it at a stand-in API for testing. The repo is public: never commit real
+  consignment numbers.
+  Each status has a `stage` in `lib/consignmentStatus.ts`, which picks its
+  length of road and what the truck shows (`app/track/Truck.tsx`, an SVG drawn
+  to scale at 50 units to the metre): curtain open and empty for booked and
+  done, open and loaded for a depot, closed and pulling up for in transit and
+  out for delivery. A status that can't be placed has stage `null` and shows
+  no stops. Its `tone` picks the status colour (`.tone-*` in `roadlinx.css`),
+  used by the chips and the progress bar, and the chip's icon
+  (`app/track/StatusChip.tsx`). The heading and form never move after a lookup
+  (the owner dislikes layout shifts): the answer appears in space reserved
+  beside them, above a small truck, and an error replaces the hint under the
+  field. The owner rejected a cartoon scene, yellow backgrounds and a large
+  truck here.
 - `/customer-login` embeds TransVirtual's login widget
   (`components/TransVirtualLogin.tsx`; the account ID is
   `TRANSVIRTUAL_WIDGET_ID` in `lib/site.ts`). It is `noindex, nofollow` and
@@ -167,7 +191,7 @@ checks in `verify-seo.mjs`.
   and `autocomplete` whenever it renders. Its styles (`.tv-login …` in
   `roadlinx.css`) out-rank TransVirtual's stylesheet, which loads later.
 - `/sitemap.xml` and `/robots.txt` are generated from the content collections
-  and filter out `noindex` pages (50 of 52 URLs).
+  and filter out `noindex` pages (51 of 53 URLs).
 - Security headers are set in `next.config.ts` `headers()`. There is no CSP:
   GA, Google Maps and Next's inline scripts would need a nonce setup.
 
