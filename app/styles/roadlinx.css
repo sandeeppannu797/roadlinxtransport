@@ -45,15 +45,14 @@
   --surface-navy-deep:    var(--navy-900);
   --surface-orange-soft:  var(--orange-50);
   --focus-ring: 0 0 0 3px rgba(233, 123, 33, 0.45);
-  /* Filled orange (buttons, icon tiles): the exact logo orange, fading to 8% darker
-     at the bottom. White on it is only 3:1, so text and icons on it are navy
-     (4.6:1 or better, hover included). The shade is a see-through layer, so the
-     colour under it can still fade on hover. Orange looks darker on white, so the
-     fade covers the last 20% there and the last 40% on navy (rule below :root). */
+  /* Filled orange (buttons, icon tiles) in the logo's own orange and blue. White on
+     the orange is only 3:1; the blue is 5:1, and hover goes lighter to keep it so.
+     Flat on light grounds, to match the logo beside it. On navy a see-through
+     shade darkens the last 40% by up to 8% (rule below :root). */
   --color-action:         #FC6604;
-  --color-action-hover:   #F05C00;
-  --color-action-text:    var(--navy-900);
-  --action-shade: linear-gradient(180deg, transparent 80%, rgba(0, 0, 0, 0.08));
+  --color-action-hover:   #FF7A24;
+  --color-action-text:    #00245A;
+  --action-shade: none;
   /* Small orange marks on light grounds: tick bullets, card icons, spinner. */
   --color-accent-deep:    #C44A00;
   /* Orange text on light grounds: --orange-600 is 3.6:1 on white, this is 5.5:1. */
