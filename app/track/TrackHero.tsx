@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useActionState, useEffect, useRef } from 'react';
 import { trackConsignment, type TrackState } from './actions';
+import { PhoneText } from './PhoneText';
 import { StatusChip } from './StatusChip';
 import { TrackStops } from './TrackStops';
 import { Truck } from './Truck';
@@ -63,7 +64,7 @@ export function TrackHero() {
             </div>
             <SubmitButton pendingLabel="Checking…">Track freight</SubmitButton>
             <div className="track-hint" id="track-hint">
-              {state.error ? <FormError>{state.error}</FormError> : 'Exactly as written, including any zeros at the start.'}
+              {state.error ? <FormError><PhoneText>{state.error}</PhoneText></FormError> : 'Exactly as written, including any zeros at the start.'}
             </div>
           </form>
         </div>
@@ -71,7 +72,7 @@ export function TrackHero() {
         {result && (
           <div key={resultKey} ref={panelRef} className={`track-result tone-${result.tone}`}>
             <h2 ref={headingRef} tabIndex={-1}><StatusChip tone={result.tone}>{result.label}</StatusChip></h2>
-            <p>{result.detail}</p>
+            <p><PhoneText>{result.detail}</PhoneText></p>
             {result.stage && <TrackStops stage={result.stage} label={result.label} />}
             <dl>
               <div><dt>Consignment</dt><dd>{result.number}</dd></div>

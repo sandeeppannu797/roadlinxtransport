@@ -1,8 +1,10 @@
 /* TransVirtual status names in the words /track shows customers. */
 
+/** Every message that asks people to call uses this, so PhoneText can link it. */
+export const PHONE = '07\u00a03179\u00a07072';
+
 /** Shown when a lookup can't be made, on the server or on the way to it. */
-export const ERR_UNAVAILABLE =
-  "Tracking isn't available right now. Please try again in a minute, or call us on 07\u00a03179\u00a07072.";
+export const ERR_UNAVAILABLE = `Tracking isn't available right now. Please try again in a minute, or call us on ${PHONE}.`;
 
 /** Picks the stop and what the truck shows on /track. */
 export type StatusStage = 'booked' | 'transit' | 'depot' | 'delivery' | 'done';
@@ -30,7 +32,7 @@ const UNKNOWN: StatusWording = {
   stage: null,
   tone: 'unknown',
   label: 'In progress',
-  detail: 'We have this job. Call us on 07\u00a03179\u00a07072 for the latest on where it is.',
+  detail: `We have this job. Call us on ${PHONE} for the latest on where it is.`,
 };
 
 /** Keys are lower case, letters only, so "In Transit" and "InTransit" both match. */
@@ -41,7 +43,7 @@ const WORDING: Record<string, StatusWording> = {
   intransit: { stage: 'transit', tone: 'transit', label: 'In transit', detail: 'Collected and on its way.' },
   indepot: { stage: 'depot', tone: 'depot', label: 'At a depot', detail: 'Collected, and waiting for the next leg.' },
   ondelivery: { stage: 'delivery', tone: 'delivery', label: 'Out for delivery', detail: 'On a vehicle, heading for the delivery address.' },
-  delivered: { stage: 'done', tone: 'done', label: 'Delivered', detail: 'Dropped off. For the POD, log in or call us.' },
+  delivered: { stage: 'done', tone: 'done', label: 'Delivered', detail: `Dropped off. For the POD, log in or call us on ${PHONE}.` },
   completed: { stage: 'done', tone: 'closed', label: 'Completed', detail: 'The job is finished and closed off in our system.' },
 };
 

@@ -3,6 +3,7 @@ import { staticPages } from '@/content/pages';
 import { STATUS_GUIDE } from '@/lib/consignmentStatus';
 import { pageMetadata } from '@/lib/meta';
 import { JsonLd } from '@/components/JsonLd';
+import { PhoneText } from './PhoneText';
 import { StatusChip } from './StatusChip';
 import { TrackHero } from './TrackHero';
 
@@ -25,7 +26,7 @@ export default function TrackPage() {
               {STATUS_GUIDE.map((s) => (
                 <div key={s.label}>
                   <dt><StatusChip tone={s.tone}>{s.label}</StatusChip></dt>
-                  <dd>{s.detail}</dd>
+                  <dd><PhoneText>{s.detail}</PhoneText></dd>
                 </div>
               ))}
             </dl>
