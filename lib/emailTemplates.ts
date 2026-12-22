@@ -13,7 +13,8 @@ import { SITE_URL } from '@/lib/site';
 const NAVY = '#172E44';
 const ORANGE = '#E97B21';
 const ORANGE_TEXT = '#CF6A12'; // darker accent for small text on white
-const ORANGE_BUTTON = '#C44A00'; // --color-action: white text on it is 4.9:1
+const ORANGE_BUTTON = '#FC6604'; // --color-action, the logo orange
+const ON_ORANGE = '#0B1826'; // white on it is only 3:1, this is 6:1
 const BODY = '#344456';
 const MUTED = '#6B7785';
 const FAINT = '#9AA4AF';
@@ -107,7 +108,7 @@ function button(label: string, href: string, solid: boolean): string {
   return (
     '<table class="rl-btn" role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-block;vertical-align:top;margin:0 12px 12px 0;">' +
     `<tr><td bgcolor="${fill}" style="background:${fill};border:1px solid ${edge};border-radius:6px;">` +
-    `<a class="rl-btn-link" href="${href}" style="display:inline-block;padding:13px 28px;${textStyle(15, 20, 700, solid ? '#FFFFFF' : NAVY)}text-decoration:none;border-radius:6px;">${esc(label)}</a>` +
+    `<a class="rl-btn-link" href="${href}" style="display:inline-block;padding:13px 28px;${textStyle(15, 20, 700, solid ? ON_ORANGE : NAVY)}text-decoration:none;border-radius:6px;">${esc(label)}</a>` +
     '</td></tr></table>'
   );
 }

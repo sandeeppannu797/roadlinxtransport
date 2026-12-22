@@ -127,9 +127,11 @@ checks in `verify-seo.mjs`.
 - Styling is the ported legacy CSS in `app/styles/` (design tokens plus
   `roadlinx.css`), no Tailwind. Fonts are self-hosted with `next/font` in
   `app/layout.tsx` and reach the CSS as variables in `tokens/typography.css`.
-  Filled orange (buttons, icon tiles) is burnt orange `--color-action` with
-  white text (4.9:1); the brighter `--color-accent` is only for details such as
-  stars, icons and focus rings, since white on it is 2.9:1. Small
+  Filled orange (buttons, icon tiles) is the logo orange `--color-action`
+  (#FC6604, the owner's choice) under a faint `--action-shade` gradient (the
+  last 20% on light grounds, 40% on navy ones), with navy
+  `--color-action-text`: white on it is only 3:1. Tick bullets and card
+  icons on light grounds use the darker `--color-accent-deep`. Small
   orange text on light backgrounds uses `--color-accent-text`.
 - Icons use Next's file conventions: `app/favicon.ico`, `app/icon.png`,
   `app/apple-icon.png`, `app/manifest.ts` (192/512 icons in `public/icons/`).
