@@ -4880,82 +4880,36 @@
       ]
     },
     "/privacy-compliance": {
-      "title": "Policies & Compliance | NHVR Compliant Transport | Road Linx",
-      "description": "Road Linx Transport follows strict NHVR compliance, vehicle maintenance, load restraint, driver safety and transport policies. Reliable and compliant freight solutions across Brisbane and Queensland.",
-      "keywords": "NHVR compliance Brisbane, transport compliance, freight safety, load restraint compliance, transport policies, heavy vehicle compliance, Road Linx policies, Queensland transport company",
+      "title": "Web Privacy Policy | Road Linx Transport",
+      "description": "How Road Linx Transport collects, uses, shares and protects your personal information, and how to access it, correct it or make a privacy complaint.",
+      "keywords": "Road Linx Transport privacy policy, website privacy policy, personal information, Australian Privacy Principles",
       "robots": [
         "index, follow, max-image-preview:large"
       ],
       "canonical": [
         "https://roadlinxtransport.com.au/privacy-compliance"
       ],
-      "ogTitle": "Policies & Compliance | NHVR Compliant Transport | Road Linx",
-      "ogDescription": "Learn how Road Linx maintains NHVR compliance, vehicle safety, load restraint standards and transport policies to deliver reliable freight services.",
+      "ogTitle": "Web Privacy Policy | Road Linx Transport",
+      "ogDescription": "How Road Linx Transport collects, uses, shares and protects your personal information, and how to access it, correct it or make a privacy complaint.",
       "ogUrl": "https://roadlinxtransport.com.au/privacy-compliance",
       "ogImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "ogSiteName": "Road Linx Transport",
       "ogType": "website",
       "ogLocale": "en_AU",
       "twitterCard": "summary_large_image",
-      "twitterTitle": "Policies & Compliance | Road Linx Transport",
-      "twitterDescription": "Read about Road Linx's transport policies, NHVR compliance, vehicle maintenance and commitment to safe freight transport.",
+      "twitterTitle": "Web Privacy Policy | Road Linx Transport",
+      "twitterDescription": "How Road Linx Transport collects, uses, shares and protects your personal information, and how to access it, correct it or make a privacy complaint.",
       "twitterImage": "https://roadlinxtransport.com.au/assets/img/roadlinx-logo.png",
       "h1": [
-        "Policies & Compliance"
+        "Road Linx Transport Web Privacy Policy"
       ],
       "jsonLd": [
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "name": "Policies & Compliance | Road Linx",
+          "name": "Web Privacy Policy | Road Linx Transport",
           "url": "https://roadlinxtransport.com.au/privacy-compliance",
-          "description": "Road Linx Transport follows strict NHVR compliance, vehicle maintenance, load restraint, driver safety and transport policies."
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Is Road Linx NHVR compliant?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Road Linx operates in accordance with NHVR regulations, ensuring vehicles, drivers and transport operations meet Australian heavy vehicle compliance standards."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does Road Linx maintain vehicle safety?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Our fleet is regularly inspected and maintained to ensure every vehicle remains roadworthy, reliable and compliant with safety requirements."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What load restraint standards do you follow?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "All freight is secured using load-rated restraint equipment and industry-approved load restraint practices to protect cargo during transport."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do your drivers receive compliance training?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Our drivers are licensed, experienced and trained to follow road safety, fatigue management and transport compliance requirements."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Why are transport policies important?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Strong transport policies help ensure legal compliance, safer operations, reliable deliveries and better protection for customers' freight."
-              }
-            }
-          ]
+          "description": "How Road Linx Transport collects, uses, shares and protects your personal information, and how to access it, correct it or make a privacy complaint."
         }
       ],
       "links": []

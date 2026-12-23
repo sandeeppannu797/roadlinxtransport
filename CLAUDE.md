@@ -77,11 +77,12 @@ org-schema change is one hunk.
   renders whole. It also holds the head values for `/quote`, `/contact`,
   `/fleet/truck-finder`, `/track` and `/customer-login`; their bodies are JSX in
   `app/`, and their `mainHtml` is empty.
+- `/privacy-compliance` holds only the privacy policy (the owner removed its
+  compliance copy and FAQs in December 2026). The path is kept for old links.
 - Prose and FAQ answers are raw HTML rendered with `dangerouslySetInnerHTML`.
 - Landing-page FAQPage JSON-LD is generated from `faq.items` by
   LandingTemplate. Don't add FAQPage blocks to a landing page's `head.jsonLd`.
-  The static pages with FAQs (home, about, fleet, industries,
-  privacy-compliance) keep a hand-written FAQPage block next to the FAQ HTML
+  The static pages with FAQs (home, about, fleet, industries) keep a hand-written FAQPage block next to the FAQ HTML
   in `mainHtml`: change both together, since Google penalises schema that
   doesn't match visible content.
 - Blog posts carry `article` (published date, read time, category), which

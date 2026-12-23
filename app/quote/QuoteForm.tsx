@@ -84,7 +84,7 @@ export function QuoteForm() {
         </div>
         <SubmitButton pendingLabel="Sending…">Send quote request</SubmitButton>
         <p className="form-note">
-          Prefer to talk? Call <a href="tel:0731797072">07 3179 7072</a>. We only use your details to reply. See our{' '}
+          Prefer to talk? Call <a href="tel:0731797072">07 3179 7072</a>. See our{' '}
           <Link href="/privacy-compliance#privacy">privacy policy</Link>.
         </p>
       </form>

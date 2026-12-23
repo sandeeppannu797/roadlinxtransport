@@ -61,7 +61,7 @@ export function ContactForm() {
         <input id="contact-website" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <SubmitButton pendingLabel="Sending…">Send message</SubmitButton>
-      <p className="form-note">We only use your details to reply. See our <Link href="/privacy-compliance#privacy">privacy policy</Link>.</p>
+      <p className="form-note">See our <Link href="/privacy-compliance#privacy">privacy policy</Link>.</p>
     </form>
   );
 }
