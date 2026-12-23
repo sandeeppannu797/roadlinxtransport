@@ -131,8 +131,9 @@ checks in `verify-seo.mjs`.
   (#FC6604, the owner's choice) with logo-blue text, `--color-action-text`
   (#00245A): white on it is only 3:1. It is flat on light grounds, by the
   owner's choice, and has a faint `--action-shade` gradient on navy ones.
-  Tick bullets and card
-  icons on light grounds use the darker `--color-accent-deep`. Small
+  Tick bullets
+  in prose use the same orange and blue pair (the owner's choice); card icons
+  on light grounds use the darker `--color-accent-deep`. Small
   orange text on light backgrounds uses `--color-accent-text`.
 - Icons use Next's file conventions: `app/favicon.ico`, `app/icon.png`,
   `app/apple-icon.png`, `app/manifest.ts` (192/512 icons in `public/icons/`).
